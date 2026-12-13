@@ -993,6 +993,13 @@ section[id] { scroll-margin-top: var(--header-h); }
   font-family: monospace;
 }
 .lavoro-live-body .btn { pointer-events: none; }
+/* Piu' siti online (Cavagna, 2026-12-13): affiancati da 900px in su, in colonna
+   sotto. Ogni card resta larga al massimo 620px come quando era una sola. */
+.lavori-live-grid { display: grid; gap: 1.5rem; justify-items: center; }
+.lavori-live-grid .lavoro-live { width: 100%; margin: 0; }
+@media (min-width: 900px) {
+  .lavori-live-grid { grid-template-columns: repeat(2, minmax(0, 620px)); justify-content: center; }
+}
 
 /* .settori-note riusata da #altri-servizi (nota centrata a fondo sezione). */
 .settori-note { text-align: center; font-size: 0.9rem; margin-top: 2.2rem; opacity: 0.8; }
