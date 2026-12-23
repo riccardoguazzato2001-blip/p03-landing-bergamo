@@ -21,6 +21,9 @@
   --ambra: #e8a33d;
   --ambra-scura: #c97f1e;
   --ambra-chiara: #f6cf8e;
+  /* ambra per TESTO piccolo su fondo chiaro: --ambra-scura su panna fa 3:1,
+     sotto la soglia AA di 4.5:1 (Lighthouse, contatto.html, 2026-12-23). */
+  --ambra-testo: #93580f;
   --testo: #1c1d2e;
   --testo-tenue: #5a5c72;
   --testo-chiaro: #f4f1ea;
@@ -509,7 +512,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .kicker {
   display: inline-block;
   font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  font-size: 0.78rem; color: var(--ambra-scura);
+  font-size: 0.78rem; color: var(--ambra-testo);
   margin-bottom: 0.9rem;
 }
 .kicker-light { color: var(--ambra-chiara); }
@@ -1151,7 +1154,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .info-field-row .info-field { flex: 1 1 0; }
 .info-field-checkbox { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 400; font-size: 0.82rem; color: var(--testo-tenue); }
 .info-field-checkbox input { width: auto; margin-top: 0.2em; flex-shrink: 0; }
-.info-field-checkbox a { color: var(--ambra-scura); }
+.info-field-checkbox a { color: var(--ambra-testo); text-decoration: underline; text-underline-offset: 2px; }
 .info-form-submit { width: 100%; justify-content: center; margin-top: 0.4rem; }
 .info-form-submit[disabled] { opacity: 0.6; cursor: wait; }
 .info-form-status { margin: 0.9rem 0 0; font-size: 0.86rem; text-align: center; }
@@ -1239,13 +1242,13 @@ section[id] { scroll-margin-top: var(--header-h); }
   padding: 2rem 1.8rem; box-shadow: var(--ombra);
 }
 .contatto-privacy-note { margin: 1.1rem 0 0; font-size: 0.76rem; color: var(--testo-tenue); line-height: 1.5; }
-.contatto-privacy-note a { color: var(--ambra-scura); }
+.contatto-privacy-note a { color: var(--ambra-testo); text-decoration: underline; text-underline-offset: 2px; }
 .contatto-faq {
   border-top: 1.5px solid var(--bordo);
   padding: 2.6rem 0 4rem;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
 }
-.contatto-faq-item h3 { font-size: 1rem; font-family: var(--font-display); margin: 0 0 0.4em; }
+.contatto-faq-item h2 { font-size: 1rem; font-family: var(--font-display); margin: 0 0 0.4em; }
 .contatto-faq-item p { margin: 0; font-size: 0.88rem; color: var(--testo-tenue); line-height: 1.5; }
 
 @media (max-width: 860px) {
@@ -1521,3 +1524,108 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 .extra-bundle--presenza { background-image: url("img/v2/9-bottega-800.webp"); }
 .extra-bundle--multilingua { background-image: url("img/v2/8-rifugio-800.webp"); }
+
+/* ============================================================
+   Correzioni di conversione del 2026-12-23 (Kevin): prova sotto l'hero,
+   "Come funziona" con le garanzie, FAQ, CTA finale a due bottoni, contatti
+   nel footer. Solo token gia' esistenti; nessuna API fuori da Baseline 2024.
+   ============================================================ */
+.hero-prova { margin: -1.4rem 0 0; font-size: 0.95rem; }
+.hero-prova a {
+  display: inline-block; padding: 0.7rem 0;
+  color: var(--ambra-chiara);
+  text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: rgba(246, 207, 142, 0.5);
+}
+.hero-prova a:hover { text-decoration-color: currentColor; }
+
+/* lavori e vetrina sono entrambe scure e ora si toccano: un filo le separa */
+.lavori + .vetrina { border-top: 1px solid rgba(244, 241, 234, 0.08); }
+
+.come-funziona { background: var(--carta); }
+.come-funziona h2 { max-width: 24ch; }
+.passi {
+  list-style: none; margin: 2.4rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem;
+}
+.passo { position: relative; padding-top: 0.2rem; }
+.passo-num {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--indaco-900); color: var(--ambra-chiara);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+}
+.passo h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
+.passo p { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+@media (min-width: 981px) {
+  /* linea che lega i passi: solo quando stanno su una riga */
+  .passo:not(:last-child)::after {
+    content: ""; position: absolute; top: 22px; left: 56px; right: -1.6rem;
+    height: 1.5px; background: var(--bordo);
+  }
+}
+.garanzie-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+  margin-top: 3rem;
+}
+.garanzia {
+  padding: 1.5rem 1.6rem;
+  background: var(--panna);
+  border: 1px solid var(--bordo);
+  border-left: 4px solid var(--ambra);
+  border-radius: var(--radius);
+}
+.garanzia h3 { font-size: 1.08rem; margin-bottom: 0.35em; }
+.garanzia p { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+.come-funziona-azioni { margin-top: 2.4rem; }
+
+.faq { background: var(--panna-alt); }
+.faq h2 { max-width: 22ch; }
+.faq-lista { max-width: 780px; margin-top: 2rem; border-top: 1px solid rgba(28, 29, 46, 0.14); }
+.faq-voce { border-bottom: 1px solid rgba(28, 29, 46, 0.14); }
+.faq-voce summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 56px; padding: 1rem 0.2rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.08rem;
+  color: var(--testo);
+  cursor: pointer; list-style: none;
+}
+.faq-voce summary::-webkit-details-marker { display: none; }
+.faq-voce summary::after {
+  content: "+"; flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid rgba(28, 29, 46, 0.25);
+  font-family: var(--font-body); font-weight: 500; font-size: 1.15rem; line-height: 1;
+  color: var(--testo);
+  transition: transform var(--transizione), background var(--transizione);
+}
+.faq-voce[open] summary::after { content: "\2212"; background: var(--ambra); border-color: var(--ambra); }
+.faq-voce summary:hover::after { background: var(--carta); }
+.faq-voce[open] summary:hover::after { background: var(--ambra); }
+.faq-voce summary:focus-visible { outline: 2px solid var(--ambra-scura); outline-offset: 2px; border-radius: 6px; }
+.faq-voce p { margin: 0; padding: 0 2.6rem 1.3rem 0.2rem; max-width: 66ch; line-height: 1.65; color: var(--testo); }
+
+.cta-finale-azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.cta-finale-nota { margin: 1.6rem auto 0; max-width: 52ch; font-size: 0.88rem; color: rgba(244, 241, 234, 0.72); }
+.cta-finale-nota a { color: var(--ambra-chiara); text-decoration: underline; text-underline-offset: 3px; }
+.footer-contatti { margin: 0.5em 0 !important; font-size: 0.9rem !important; color: rgba(244, 241, 234, 0.85) !important; }
+.footer-contatti a { display: inline-block; padding: 0.5rem 0.2rem; }
+
+@media (max-width: 980px) {
+  .passi { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.6rem; }
+  .garanzie-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .passi { grid-template-columns: 1fr; gap: 1.6rem; }
+  .passo { display: grid; grid-template-columns: 44px 1fr; column-gap: 1rem; }
+  .passo-num { grid-row: span 2; margin-bottom: 0; }
+  .passo h3 { align-self: center; margin-bottom: 0.2em; }
+  .faq-voce p { padding-right: 0.2rem; }
+  .cta-finale-azioni { flex-direction: column; align-items: stretch; width: 100%; }
+  .cta-finale-azioni .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-voce summary::after { transition: none; }
+}
