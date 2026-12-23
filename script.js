@@ -243,23 +243,25 @@
     var mount = document.querySelector(".lavori-stream");
     if (!mount) return;
 
+    // 2026-12-23: copie leggere (720 px, WebP) in img/portfolio/stream/. Da quando #lavori sta
+    // subito sotto l'hero il corridoio si carica all'apertura: con i JPG pieni erano 2,2 MB.
     var images = [
-      "img/portfolio/campo-alpini-home.jpg",
-      "img/portfolio/hair-studio-home.jpg",
-      "img/portfolio/pizzeria-home.jpg",
-      "img/portfolio/hotel-borghetto-home.jpg",
-      "img/portfolio/ink-factory-home.jpg",
-      "img/portfolio/ottobassotto-home.jpg",
-      "img/portfolio/trattoria-borgo-home.jpg",
-      "img/portfolio/trattoria-borgo-menu.jpg",
-      "img/portfolio/parrucchieri-servizi.jpg",
-      "img/portfolio/estetica-bellavita-galleria.jpg",
-      "img/portfolio/pasticceria-dolcenote-home.jpg",
-      "img/portfolio/agriturismo-camere.jpg",
-      "img/portfolio/palestra-energia-team.jpg",
-      "img/portfolio/studio-movimentosano-contatti.jpg",
-      "img/portfolio/falegnameria-lavori.jpg",
-      "img/portfolio/rifugio-stellaalpina-home.jpg"
+      "img/portfolio/stream/campo-alpini-home.webp",
+      "img/portfolio/stream/hair-studio-home.webp",
+      "img/portfolio/stream/pizzeria-home.webp",
+      "img/portfolio/stream/hotel-borghetto-home.webp",
+      "img/portfolio/stream/ink-factory-home.webp",
+      "img/portfolio/stream/ottobassotto-home.webp",
+      "img/portfolio/stream/trattoria-borgo-home.webp",
+      "img/portfolio/stream/trattoria-borgo-menu.webp",
+      "img/portfolio/stream/parrucchieri-servizi.webp",
+      "img/portfolio/stream/estetica-bellavita-galleria.webp",
+      "img/portfolio/stream/pasticceria-dolcenote-home.webp",
+      "img/portfolio/stream/agriturismo-camere.webp",
+      "img/portfolio/stream/palestra-energia-team.webp",
+      "img/portfolio/stream/studio-movimentosano-contatti.webp",
+      "img/portfolio/stream/falegnameria-lavori.webp",
+      "img/portfolio/stream/rifugio-stellaalpina-home.webp"
     ];
     // Nelle pagine tradotte (en/ de/ ...) il build mette data-base="../" su
     // <html>: i percorsi scritti qui in JS non passano dal riscrittore HTML.
