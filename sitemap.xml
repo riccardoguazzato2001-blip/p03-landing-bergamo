@@ -91,4 +91,49 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/contatto.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/contatto.html"/>
   </url>
+  <url>
+    <loc>https://siti.quadralabs.eu/associazioni.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siti.quadralabs.eu/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siti.quadralabs.eu/en/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siti.quadralabs.eu/de/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siti.quadralabs.eu/fr/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/associazioni.html"/>
+  </url>
+  <url>
+    <loc>https://siti.quadralabs.eu/en/associazioni.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siti.quadralabs.eu/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siti.quadralabs.eu/en/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siti.quadralabs.eu/de/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siti.quadralabs.eu/fr/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/associazioni.html"/>
+  </url>
+  <url>
+    <loc>https://siti.quadralabs.eu/de/associazioni.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siti.quadralabs.eu/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siti.quadralabs.eu/en/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siti.quadralabs.eu/de/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siti.quadralabs.eu/fr/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/associazioni.html"/>
+  </url>
+  <url>
+    <loc>https://siti.quadralabs.eu/fr/associazioni.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siti.quadralabs.eu/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siti.quadralabs.eu/en/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siti.quadralabs.eu/de/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siti.quadralabs.eu/fr/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/associazioni.html"/>
+  </url>
+  <url>
+    <loc>https://siti.quadralabs.eu/es/associazioni.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://siti.quadralabs.eu/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siti.quadralabs.eu/en/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://siti.quadralabs.eu/de/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siti.quadralabs.eu/fr/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://siti.quadralabs.eu/es/associazioni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siti.quadralabs.eu/associazioni.html"/>
+  </url>
 </urlset>

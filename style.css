@@ -1043,7 +1043,9 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 .footer-inner { position: relative; z-index: 1; }
 .footer-inner p { margin: 0.2em 0; font-size: 0.85rem; color: inherit; }
-.footer-sub { opacity: 0.6; font-size: 0.78rem !important; }
+/* opacity 1 (era 0.6): con 0.6 il testo faceva 2,9:1 sul fondo indaco, sotto la soglia AA di 4,5:1
+   (misura del 2026-12-24 su associazioni.html; Lighthouse non la vede perche' il fondo e' un gradiente). */
+.footer-sub { opacity: 1; font-size: 0.78rem !important; }
 .footer-inner a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer-inner a:hover { opacity: 0.8; }
 
@@ -1628,4 +1630,58 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 @media (prefers-reduced-motion: reduce) {
   .faq-voce summary::after { transition: none; }
+}
+
+/* ---------- associazioni.html: pagina per associazioni, pro loco e campi scuola
+   (Kevin, 2026-12-24). Stessi token e componenti della home: riusa .passi,
+   .garanzia, .faq-voce, .lavoro-live e il footer con .cta-finale. Niente
+   .reveal: la pagina non carica script.js e gli elementi resterebbero invisibili. */
+.assoc-main { padding-top: var(--header-h); }
+.assoc-hero { padding: clamp(2.4rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem); }
+.assoc-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); max-width: 21ch; margin: 0.15em 0 0.55em; }
+.assoc-hero-lead { max-width: 56ch; font-size: 1.1rem; line-height: 1.65; margin: 0 0 1.8rem; color: var(--testo); }
+.assoc-azioni { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem; }
+.assoc-azioni .btn-outline { border-color: rgba(28, 29, 46, 0.35); }
+.assoc-bullets { margin-bottom: 0; }
+.assoc-bullets li { font-size: 1rem; }
+
+.assoc-caso { background: var(--indaco-950); color: var(--testo-chiaro); }
+.assoc-caso h2 { color: var(--testo-chiaro); max-width: 18ch; }
+.assoc-caso-grid { display: grid; gap: 2.4rem; align-items: center; }
+.assoc-caso-lead { color: rgba(244, 241, 234, 0.82); font-size: 1.05rem; line-height: 1.65; max-width: 52ch; }
+.assoc-lista { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 52ch; }
+.assoc-lista li { position: relative; padding-left: 1.5rem; line-height: 1.55; color: rgba(244, 241, 234, 0.92); }
+.assoc-lista li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--ambra);
+}
+.assoc-caso .lavoro-live { width: 100%; }
+@media (min-width: 900px) {
+  .assoc-caso-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 3.5rem; }
+}
+
+.assoc-cosa h2 { max-width: 22ch; }
+.assoc-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2.2rem; }
+.assoc-card {
+  padding: 1.6rem 1.7rem;
+  background: var(--carta);
+  border: 1px solid var(--bordo);
+  border-radius: var(--radius);
+  box-shadow: var(--ombra-lieve);
+}
+.assoc-card h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
+.assoc-card p { margin: 0; font-size: 0.97rem; line-height: 1.6; }
+.assoc-main .garanzia a, .assoc-main .faq-voce a {
+  color: var(--ambra-testo); text-decoration: underline; text-underline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .assoc-cards { grid-template-columns: 1fr; }
+  .assoc-azioni .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Rimando dalla home (#lavori) alla pagina per le associazioni. */
+.lavori-assoc { text-align: center; margin: 1.6rem auto 0; }
+.lavori-assoc a {
+  display: inline-block; padding: 0.6rem 0.4rem;
+  color: var(--ambra-chiara); text-decoration: underline; text-underline-offset: 3px;
 }
