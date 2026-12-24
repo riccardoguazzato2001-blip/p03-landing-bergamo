@@ -202,8 +202,12 @@
       return totalChars;
     }
 
+    // La prima frase è già scritta nell'HTML dentro #heroRotateChars: si vede al
+    // primo disegno e il blocco dell'hero non salta quando parte lo script (vuoto,
+    // l'h1 era più alto di 15px). Il build i18n la scrive tradotta, uguale a data-phrases.
+    // Gli span per carattere si costruiscono solo alla prima rotazione.
     var index = 0;
-    buildChars(PHRASES[0], null);
+    if (charsEl.textContent.trim() !== PHRASES[0]) buildChars(PHRASES[0], null);
     srEl.textContent = PHRASES[0];
 
     if (reduceMotion) return; // frase iniziale ferma, niente rotazione
@@ -212,6 +216,7 @@
       index = (index + 1) % PHRASES.length;
       var nextText = PHRASES[index];
 
+      if (!charsEl.querySelector(".hero-rotate-char")) buildChars(PHRASES[(index + PHRASES.length - 1) % PHRASES.length], null);
       var exitChars = Array.prototype.slice.call(charsEl.querySelectorAll(".hero-rotate-char"));
       var exitCount = exitChars.length;
       exitChars.forEach(function (el, i) {
