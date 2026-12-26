@@ -860,6 +860,28 @@ section[id] { scroll-margin-top: var(--header-h); }
 .pricing-card-price { display: flex; align-items: baseline; gap: 0.35rem; margin-bottom: 1.1rem; }
 .pricing-amount { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: var(--testo); }
 .pricing-period { font-size: 0.78rem; color: var(--testo-tenue); }
+
+/* Cifre che scorrono (porting di gooseui-sliding-number, script.js
+   scorriPrezzo). Ogni .cifra è larga quanto la cifra mostrata (.cifra-spazio,
+   invisibile: a riposo il prezzo occupa lo stesso posto del testo semplice);
+   la colonna 0-9 le scorre sopra. clip-path e non overflow:hidden, che
+   sposterebbe la linea di base. */
+.pricing-amount { position: relative; }
+.cifre { white-space: pre; -webkit-user-select: none; user-select: none; }
+.cifra { display: inline-block; position: relative; clip-path: inset(0 -0.2em); }
+.cifra-spazio { visibility: hidden; }
+.cifra-colonna {
+  position: absolute; top: 0; left: 0; right: 0;
+  text-align: center;
+  transform: translateY(calc(var(--d) * -10%));
+}
+.cifra-colonna > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .cifra-colonna {
+    transition: transform 0.6s ease-out;
+    transition: transform 0.6s linear(0, 0.2 6%, 0.55 13%, 0.85 21%, 1.03 30%, 1.07 37%, 1.05 45%, 1.01 56%, 0.995 70%, 1);
+  }
+}
 .pricing-features { list-style: none; margin: 0 0 1.3rem; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 0.55rem; }
 .pricing-features li { font-size: 0.78rem; padding-left: 1.5rem; position: relative; color: var(--testo-tenue); line-height: 1.4; }
 .pricing-features li::before {
@@ -1584,6 +1606,58 @@ section[id] { scroll-margin-top: var(--header-h); }
   .passo:not(:last-child)::after {
     content: ""; position: absolute; top: 22px; left: 56px; right: -1.6rem;
     height: 1.5px; background: var(--bordo);
+  }
+}
+/* ---------- "Come funziona": linea che si riempie (porting di gooseui-timeline,
+   script.js initPassi). Lo stato di base è quello finale (linea ambra scura, 3:1 sul bianco, e anello
+   sul numero): vale senza script e con movimento ridotto. Lo script aggiunge
+   .is-animata e poi .is-acceso / .is-piena man mano. associazioni.html riusa
+   .passi e lo stesso
+   id, ma il suo <main> non è #top: resta com'era. ---------- */
+#top #come-funziona .passo-num { position: relative; }
+#top #come-funziona .passo-num::after {
+  content: ""; position: absolute; inset: -5px;
+  border: 3px solid var(--ambra-scura); border-radius: 50%;
+}
+#top #come-funziona .is-animata .passo-num::after { opacity: 0; transform: scale(0.6); }
+#top #come-funziona .is-animata .is-acceso .passo-num::after { opacity: 1; transform: none; }
+@media (min-width: 981px) {
+  #top #come-funziona .passo:not(:last-child)::before {
+    content: ""; position: absolute; z-index: 1;
+    top: 22px; left: 56px; right: -1.6rem; height: 2px;
+    background: var(--ambra-scura); transform-origin: 0 50%;
+  }
+  #top #come-funziona .is-animata .passo::before { transform: scaleX(0); }
+}
+@media (max-width: 560px) {
+  /* in colonna la linea scende da un numero al successivo */
+  #top #come-funziona .passo:not(:last-child)::before,
+  #top #come-funziona .passo:not(:last-child)::after {
+    content: ""; position: absolute; left: 21px; width: 2px;
+    top: calc(0.2rem + 52px); bottom: calc(8px - 1.8rem);
+  }
+  #top #come-funziona .passo:not(:last-child)::before { z-index: 1; background: var(--ambra-scura); transform-origin: 50% 0; }
+  #top #come-funziona .passo:not(:last-child)::after { background: var(--bordo); }
+  #top #come-funziona .is-animata .passo::before { transform: scaleY(0); }
+}
+#top #come-funziona .is-animata .passo.is-piena::before { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* la transizione sta solo sullo stato di arrivo: .is-animata svuota subito */
+  #top #come-funziona .is-acceso .passo-num::after {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition-delay: var(--passo-ritardo, 0s);
+  }
+  #top #come-funziona .passo.is-piena::before {
+    transition: transform 0.45s ease-in-out var(--linea-ritardo, 0s);
+  }
+}
+/* Movimento ridotto: nelle due sezioni con le animazioni nuove niente si muove
+   né sfuma (comprese le comparse .reveal, l'interruttore e le card). */
+@media (prefers-reduced-motion: reduce) {
+  #offerta, #offerta *, #offerta *::before, #offerta *::after,
+  #top #come-funziona, #top #come-funziona *, #top #come-funziona *::before, #top #come-funziona *::after {
+    transition-duration: 0s !important; transition-delay: 0s !important;
+    animation-duration: 0s !important; animation-delay: 0s !important;
   }
 }
 .garanzie-grid {

@@ -666,6 +666,39 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  // Linea che si riempie tra i passi di "Come funziona": porting vanilla di
+  // timeline.tsx (catalogo-animazioni-21st/gooseui-timeline, MIT). Senza script,
+  // o con movimento ridotto, resta lo stato del CSS: linea piena e numeri accesi.
+  (function initPassi() {
+    var lista = document.querySelector("#top #come-funziona .passi");
+    if (!lista || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var PASSO_MS = 450; // STEP_MS del sorgente
+    var passi = Array.prototype.slice.call(lista.children);
+    var ultimo = -1;
+    lista.classList.add("is-animata");
+    var osservatore = new IntersectionObserver(function (voci) {
+      var fino = ultimo;
+      voci.forEach(function (v) {
+        if (v.isIntersecting) fino = Math.max(fino, passi.indexOf(v.target));
+      });
+      // in riga entrano tutti insieme: la cascata li accende uno dopo l'altro
+      var attesa = ultimo < 0 ? 0 : PASSO_MS;
+      for (var j = ultimo + 1; j <= fino; j++) {
+        var t = attesa + (j - ultimo - 1) * PASSO_MS;
+        passi[j].style.setProperty("--passo-ritardo", t + "ms");
+        passi[j].classList.add("is-acceso");
+        if (j) {
+          passi[j - 1].style.setProperty("--linea-ritardo", (t - PASSO_MS) + "ms");
+          passi[j - 1].classList.add("is-piena");
+        }
+        osservatore.unobserve(passi[j]);
+      }
+      ultimo = fino;
+    }, { threshold: 0.6, rootMargin: "0px 0px -60px 0px" });
+    passi.forEach(function (li) { osservatore.observe(li); });
+  })();
+
   // Animated stat counters
   var counters = document.querySelectorAll(".stat-num");
   if (counters.length && "IntersectionObserver" in window) {
@@ -794,9 +827,74 @@
       pricingPriceEls.forEach(function (el) {
         var amountEl = el.querySelector(".pricing-amount");
         var periodEl = el.querySelector(".pricing-period");
-        if (amountEl) amountEl.textContent = showRinnovo ? el.getAttribute("data-rinnovo-price") : el.getAttribute("data-primo-price");
+        if (amountEl) scorriPrezzo(amountEl, formatoPrezzo(amountEl, showRinnovo ? el.getAttribute("data-rinnovo-price") : el.getAttribute("data-primo-price")));
         if (periodEl) periodEl.textContent = showRinnovo ? el.getAttribute("data-rinnovo-period") : el.getAttribute("data-primo-period");
       });
+    });
+  }
+
+  // Gli attributi data-*-price restano "149€" in ogni lingua, mentre il testo
+  // della pagina è tradotto ("149 €", "€149"). Il formato si legge una volta
+  // dal testo iniziale (ciò che sta prima e dopo il numero) e si riapplica al
+  // numero dell'attributo: dopo il cambio il prezzo resta scritto com'era.
+  function formatoPrezzo(el, valore) {
+    if (el.getAttribute("data-pre") === null) {
+      var iniziale = el.textContent;
+      el.setAttribute("data-pre", iniziale.replace(/\d[\s\S]*$/, ""));
+      el.setAttribute("data-post", iniziale.replace(/^[\s\S]*\d/, ""));
+    }
+    return el.getAttribute("data-pre") + valore.replace(/^\D+|\D+$/g, "") + el.getAttribute("data-post");
+  }
+
+  // Cifre che scorrono nel prezzo: porting vanilla di sliding-number.tsx
+  // (catalogo-animazioni-21st/gooseui-sliding-number, MIT). Dentro
+  // .pricing-amount restano il testo intero per screen reader (.sr-only) e una
+  // fila aria-hidden dove ogni cifra è una colonna 0-9 spostata da --d. Accetta
+  // qualunque formato ("149€", "€149", "149 €"): separa solo cifre e non cifre.
+  function scorriPrezzo(el, testo) {
+    var fila = el.querySelector(".cifre");
+    var sr = el.querySelector(".sr-only");
+    var vecchio = sr ? sr.textContent : el.textContent;
+    if (vecchio === testo) return;
+    var sagoma = function (t) { return t.replace(/\d/g, "0"); };
+    if (!fila || sagoma(vecchio) !== sagoma(testo)) {
+      // Struttura nuova, ancora con le cifre vecchie allineate da destra: le
+      // unità restano ferme anche quando cambia il numero di cifre (149 → 89).
+      var prima = vecchio.replace(/\D/g, "");
+      var scarto = testo.replace(/\D/g, "").length - prima.length;
+      var n = 0;
+      sr = document.createElement("span");
+      sr.className = "sr-only";
+      fila = document.createElement("span");
+      fila.className = "cifre";
+      fila.setAttribute("aria-hidden", "true");
+      testo.split(/(\d)/).forEach(function (pezzo) {
+        if (!pezzo) return;
+        var cella = document.createElement("span");
+        if (/^\d$/.test(pezzo)) {
+          var da = prima.charAt(n - scarto) || "0";
+          n += 1;
+          cella.className = "cifra";
+          cella.innerHTML = '<span class="cifra-spazio"></span><span class="cifra-colonna">' +
+            "0123456789".replace(/\d/g, "<span>$&</span>") + "</span>";
+          cella.firstChild.textContent = da;
+          cella.lastChild.style.setProperty("--d", da);
+        } else {
+          cella.className = "simbolo";
+          cella.textContent = pezzo;
+        }
+        fila.appendChild(cella);
+      });
+      el.textContent = "";
+      el.appendChild(sr);
+      el.appendChild(fila);
+      void fila.offsetWidth; // fissa la posizione di partenza prima di muovere
+    }
+    sr.textContent = testo;
+    var cifre = testo.replace(/\D/g, "");
+    fila.querySelectorAll(".cifra").forEach(function (cella, i) {
+      cella.firstChild.textContent = cifre.charAt(i); // dà larghezza e linea di base
+      cella.lastChild.style.setProperty("--d", cifre.charAt(i));
     });
   }
 
