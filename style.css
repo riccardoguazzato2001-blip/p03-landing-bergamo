@@ -42,6 +42,10 @@
 }
 
 * { box-sizing: border-box; }
+/* L'attributo hidden vince sempre: una regola di classe con display (grid, flex)
+   lo batteva e l'elemento restava visibile. Caso trovato il 26/12: le card dei
+   pacchetti sotto la tabella «Confronta le funzioni». */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
