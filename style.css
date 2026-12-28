@@ -417,16 +417,21 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hero-mockup-1 { top: 12%; right: 0; width: 62%; z-index: 3; --r: -4deg; }
 .hero-mockup-2 { top: 42%; right: 32%; width: 56%; z-index: 2; --r: 3deg; }
 .hero-mockup-3 { top: 68%; right: 4%; width: 60%; z-index: 1; --r: -2deg; }
+/* Stato di riposo = visibile, l'ingresso parte dal fotogramma `from` (come
+   hero-in qui sotto). Prima il riposo era opacity 0 e l'animazione lo portava a
+   1: se l'animazione non girava i tre mockup restavano invisibili (2026-12-28). */
 .hero-mockup {
-  opacity: 0;
-  transform: translateY(16px) rotate(var(--r));
-  animation: hero-mockup-in 0.8s ease forwards;
+  transform: rotate(var(--r));
+  animation: hero-mockup-in 0.8s ease both;
 }
 .hero-mockup-1 { animation-delay: 0.1s; }
 .hero-mockup-2 { animation-delay: 0.24s; }
 .hero-mockup-3 { animation-delay: 0.38s; }
 @keyframes hero-mockup-in {
-  to { opacity: 1; transform: translateY(0) rotate(var(--r)); }
+  from { opacity: 0; transform: translateY(16px) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mockup { animation: none; }
 }
 @media (max-width: 1100px) {
   .hero-mockups { display: none; }
@@ -616,7 +621,13 @@ section[id] { scroll-margin-top: var(--header-h); }
 .team-panel-info {
   position: absolute; left: 0; right: 0; bottom: 0;
   z-index: 1;
-  padding: 1.1rem 1.2rem;
+  /* Velo scuro legato al blocco del testo, non all'altezza del pannello: la
+     sfumatura di .team-panel::after sotto il nome arrivava già debole e su una
+     foto chiara nome e ruolo scendevano a 3,2-4,3:1 (misura sui pixel,
+     2026-12-26). Qui dietro al testo il velo è almeno 0,8 e sfuma nello spazio
+     sopra (il padding in più): anche su una foto bianca il nome resta sopra 8:1. */
+  padding: 2.4rem 1.2rem 1.1rem;
+  background: linear-gradient(to top, rgba(15, 17, 40, 0.88) 0%, rgba(15, 17, 40, 0.8) 60%, rgba(15, 17, 40, 0) 100%);
   color: var(--testo-chiaro);
 }
 .team-panel-info h3 {
@@ -851,7 +862,8 @@ section[id] { scroll-margin-top: var(--header-h); }
   transform: translateX(-50%);
   background: linear-gradient(135deg, var(--ambra), var(--ambra-scura));
   color: var(--indaco-950);
-  font-size: 0.68rem;
+  /* 0,7rem = 11,2px: a 0,68rem (10,88px) l'etichetta stava sotto gli 11px (2026-12-28). */
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   padding: 0.35rem 0.9rem;
@@ -918,7 +930,10 @@ section[id] { scroll-margin-top: var(--header-h); }
 .pricing-cta.btn-outline {
   background: transparent;
   border: 1.5px solid var(--ambra-scura);
-  color: var(--ambra-scura);
+  /* Testo in --ambra-testo: --ambra-scura sul bianco della card fa 3,21:1, sotto
+     la soglia AA di 4,5:1 (axe-core nel browser, 2026-12-26). Così fa 5,76:1.
+     Il bordo resta --ambra-scura: per un contorno bastano 3:1. */
+  color: var(--ambra-testo);
 }
 .pricing-cta.btn-outline:hover {
   background: linear-gradient(135deg, var(--ambra), var(--ambra-scura));
@@ -1211,6 +1226,14 @@ section[id] { scroll-margin-top: var(--header-h); }
   .info-field-row { flex-direction: column; gap: 0; }
 }
 
+/* ---------- Pagina legale (privacy.html) ----------
+   Titoli con dimensione dichiarata: prima il titolo era un h1 senza font-size
+   (valeva il default del browser) e le sezioni erano h3 subito dopo l'h1, con
+   lo stile scritto riga per riga nell'HTML. Ora h1 e h2, scala 16 / 20 / 32px
+   (2026-12-28). */
+.legale h1 { font-size: 2rem; margin-bottom: 1.4rem; }
+.legale h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+
 /* ---------- Scroll reveal ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -1345,7 +1368,10 @@ section[id] { scroll-margin-top: var(--header-h); }
   color: var(--testo-chiaro); font-size: 0.9rem;
   transition: background var(--transizione), color var(--transizione);
 }
-.lang-switch-menu a span { font: 600 0.72rem/1 var(--font-display); opacity: 0.55; letter-spacing: 0.06em; }
+/* Codice della lingua: 0,7 e non 0,55. A 0,55 la voce attiva (ambra) faceva 2,91:1
+   e quella sotto il puntatore (ambra chiara) 3,88:1; ora 5,03:1 e 5,38:1 (2026-12-26). */
+.lang-switch-menu a span { font: 600 0.72rem/1 var(--font-display); opacity: 0.7; letter-spacing: 0.06em; }
+.lang-switch-menu a[aria-current="true"] span { opacity: 0.85; }
 .lang-switch-menu a:hover, .lang-switch-menu a:focus-visible { background: var(--indaco-800); color: var(--ambra-chiara); }
 .lang-switch-menu a[aria-current="true"] { color: var(--ambra); }
 @media (max-width: 720px) {
